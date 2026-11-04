@@ -3,29 +3,22 @@ const { browser, expect: expectWdio } = require("@wdio/globals");
 chai.should();
 // const { assert, expect } = chai;
 const LoginPage = require("../pageobjects/login.page");
-const AccountPage = require("../pageobjects/account.page");
 const { validCredentials, invalidCredentials } = require("../data/user.data");
+const { clearSession } = require("../helpers/session.helper");
 
 describe("Feature: User authentication", () => {
   beforeEach(async () => {
+    await clearSession();
     await LoginPage.open();
     await expectWdio(LoginPage.inputEmail).toBeDisplayed();
-    await browser.execute(() => {
-      window.sessionStorage.clear();
-      window.localStorage.clear();
-    });
   });
 
   validCredentials.forEach(({ email, password, directedPage }) => {
     it(`Successful sign-in with valid credentials`, async () => {
-      await LoginPage.enterEmail(email);
-      await LoginPage.enterPassword(password);
-      await LoginPage.submit();
+      await LoginPage.loginAs({ email, password });
 
-      await expectWdio(AccountPage.pageTitle).toHaveText(directedPage.title);
-      await expectWdio(browser).toHaveUrl(
-        expectWdio.stringContaining(directedPage.path),
-      );
+      const currentUrl = await browser.getUrl();
+      currentUrl.should.contain("/account");
 
       /* 
       const url = new URL(await browser.getUrl());

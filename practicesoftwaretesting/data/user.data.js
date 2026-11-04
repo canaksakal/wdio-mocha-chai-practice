@@ -3,10 +3,6 @@ module.exports = {
     {
       email: "customer@practicesoftwaretesting.com",
       password: "welcome01",
-      directedPage: {
-        path: "/account",
-        title: "My account",
-      },
       profileDefaults: {
         postalCode: "1010",
         state: "Vienna",

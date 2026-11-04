@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "wdio run test/config/wdio.conf.js"
+    "test": "wdio run practicesoftwaretesting/config/wdio.conf.js"
   },
   "keywords": [],
   "author": "",
